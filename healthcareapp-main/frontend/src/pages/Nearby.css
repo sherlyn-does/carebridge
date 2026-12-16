@@ -1,0 +1,41 @@
+ .nearby-page {display:flex;flex-direction:column;gap:16px;color:var(--text);}
+.nearby-header {display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.nearby-header h1 {margin:7px 0 5px;font:500 38px var(--font-heading);letter-spacing:-1.5px;color:var(--text);}
+.nearby-header p {margin:0;color:var(--muted);font-size:12px;}
+.nearby-header-icon {display:grid;place-items:center;width:43px;height:43px;border-radius:15px;background:var(--sage);color:var(--sage-strong);}
+.location-button {display:flex;align-items:center;justify-content:center;gap:9px;padding:13px;border:0;border-radius:14px;background:var(--sage-strong);color:white;font-size:12px;font-weight:700;}
+.location-button:disabled {opacity:.6;cursor:wait;}
+.location-status {margin:-7px 0 0;color:var(--muted);font-size:11px;}
+.nearby-error {padding:12px;border-radius:12px;background:var(--peach);color:var(--text);font-size:12px;}
+.category-filters {display:flex;gap:8px;overflow-x:auto;padding-bottom:3px;}
+.category-button {display:flex;align-items:center;gap:7px;white-space:nowrap;padding:10px 13px;border:1px solid var(--border);border-radius:22px;background:var(--surface);color:var(--muted);font-size:11px;}
+.category-button.active {border-color:var(--sage-strong);background:var(--sage);color:var(--sage-strong);font-weight:700;}
+.nearby-search {display:flex;align-items:center;gap:10px;padding:0 13px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--muted);}
+.nearby-search input {width:100%;min-width:0;padding:13px 0;border:0;outline:0;background:transparent;color:var(--text);font-size:12px;}
+.nearby-search input::placeholder {color:var(--muted);}
+.section-heading {display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.section-heading h2 {margin:0;color:var(--text);font:600 17px var(--font-heading);}
+.section-heading span {color:var(--muted);font-size:11px;}
+.nearby-map {z-index:0;width:100%;height:280px;border:1px solid var(--border);border-radius:18px;overflow:hidden;}
+.facility-marker {background:transparent;border:0;}
+.facility-section {display:flex;flex-direction:column;gap:10px;}
+.facility-card {display:flex;gap:13px;padding:15px;border:1px solid var(--border);border-radius:17px;background:var(--surface);box-shadow:var(--shadow);}
+.facility-icon {width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:13px;}
+.facility-icon.hospital {background:var(--peach);color:#956b56;}
+.facility-icon.clinic {background:var(--sage);color:var(--sage-strong);}
+.facility-icon.pharmacy {background:var(--butter);color:#82713c;}
+.facility-info {min-width:0;flex:1;}
+.facility-info h3 {margin:0 0 5px;color:var(--text);font:650 13px var(--font-heading);}
+.facility-info p {margin:0 0 5px;color:var(--sage-strong);font-size:11px;text-transform:capitalize;}
+.facility-info>span {display:block;margin-top:4px;color:var(--muted);font-size:10px;line-height:1.5;overflow-wrap:anywhere;}
+.facility-actions {display:flex;flex-wrap:wrap;gap:15px;margin-top:11px;}
+.facility-actions a {display:inline-flex;align-items:center;gap:5px;color:var(--sage-strong);font-size:11px;font-weight:700;text-decoration:none;}
+.empty-facilities {display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 15px;border:1px dashed var(--border);border-radius:16px;background:var(--surface);color:var(--sage-strong);text-align:center;}
+.empty-facilities p {margin:0;color:var(--text);font-weight:700;font-size:12px;}
+.empty-facilities span,.nearby-disclaimer {color:var(--muted);font-size:10px;line-height:1.5;}
+.nearby-disclaimer {margin:0;}
+.spin {animation:nearby-spin 1s linear infinite;}
+@keyframes nearby-spin {to{transform:rotate(360deg)}}
+.leaflet-container {font-family:'DM Sans',Arial,sans-serif;background:var(--surface-2);}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip {background:var(--surface);color:var(--text);}
+@media(max-width:480px){.nearby-header h1{font-size:32px}.nearby-map{height:240px}}

@@ -1,0 +1,106 @@
+
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "Hello",
+        "Hi",
+        "Hey",
+        "Good morning",
+        "Good evening",
+        "How are you",
+        "Hello healthcare assistant",
+        "Hi CareBridge"
+      ],
+      "response": "Hello! 💜 Welcome to CareBridge. How can I help you today?"
+    },
+    {
+      "tag": "symptom_question",
+      "patterns": [
+        "I have a headache",
+        "Why am I feeling dizzy",
+        "I have a fever",
+        "I am feeling tired",
+        "What should I do about my symptoms",
+        "I am not feeling well",
+        "I have stomach pain",
+        "I have a cough",
+        "My throat hurts",
+        "I am experiencing body pain",
+        "I feel weak",
+        "I have been vomiting"
+      ],
+      "response": "I'm sorry you're not feeling well. I can provide general health information, but I cannot diagnose you. Please tell me your symptoms, how long you have experienced them, and their severity. Seek medical advice for concerning symptoms."
+    },
+    {
+      "tag": "fever_information",
+      "patterns": [
+        "What are the symptoms of fever",
+        "What are signs of fever",
+        "Tell me about fever",
+        "What causes fever",
+        "Why do people get fever",
+        "What happens when you have a fever",
+        "How do I know if I have a fever",
+        "What is a fever",
+        "Common symptoms of fever",
+        "Explain fever"
+      ],
+      "response": "Common signs of fever include an elevated body temperature, chills, sweating, headache, muscle aches and weakness. Fever can have many causes, including infections. Consider measuring your temperature with a thermometer. Seek medical advice if symptoms are concerning, persistent or worsening. Get urgent medical help for severe symptoms such as difficulty breathing, confusion or seizures."
+    },
+    {
+      "tag": "health_information",
+      "patterns": [
+        "What is dehydration",
+        "What causes headaches",
+        "Explain common health problems",
+        "What are the symptoms of dehydration",
+        "Tell me about dehydration",
+        "What is a headache",
+        "Explain health problems",
+        "What is high blood pressure",
+        "What causes dizziness"
+      ],
+      "response": "I can help explain general health information. Please tell me which health topic you would like to learn about."
+    },
+    {
+      "tag": "self_care",
+      "patterns": [
+        "How can I stay healthy",
+        "Give me health tips",
+        "How can I improve my diet",
+        "How much water should I drink",
+        "How to maintain a healthy lifestyle",
+        "Tips for good health",
+        "How can I improve my sleep",
+        "How to stay fit"
+      ],
+      "response": "Maintain a balanced diet, stay physically active, get adequate sleep, and follow good hygiene practices. Individual health needs can vary."
+    },
+    {
+      "tag": "hospital_search",
+      "patterns": [
+        "Find a hospital",
+        "Where is the nearest hospital",
+        "I need a doctor",
+        "Find nearby clinics",
+        "Show me healthcare facilities",
+        "Find a nearby pharmacy",
+        "Where can I find a clinic"
+      ],
+      "response": "I can help you find healthcare facilities. Open the Nearby section to explore hospitals, clinics and pharmacies."
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "Bye",
+        "Goodbye",
+        "See you later",
+        "Thank you bye",
+        "Talk to you later"
+      ],
+      "response": "Take care! Remember to prioritize your health. 💜"
+    }
+  ]
+}

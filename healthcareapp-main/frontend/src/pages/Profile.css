@@ -1,0 +1,37 @@
+ .profile-page {max-width:760px;margin:auto;padding-bottom:25px;color:var(--text);}
+.profile-heading {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;}
+.profile-eyebrow {color:var(--sage-strong);font-size:9px;font-weight:800;letter-spacing:1.8px;}
+.profile-heading h1 {font:500 39px var(--font-heading);letter-spacing:-1.7px;margin:8px 0;color:var(--text);}
+.profile-heading p,.profile-section-title p {color:var(--muted);font-size:12px;margin:0;}
+.edit-profile-btn {display:flex;align-items:center;gap:7px;padding:10px 14px;border:0;border-radius:13px;background:var(--sage);color:var(--sage-strong);font-weight:700;font-size:12px;}
+.profile-hero,.profile-card {padding:20px;margin-bottom:14px;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow);}
+.profile-hero {display:flex;align-items:center;gap:16px;background:var(--peach);}
+.profile-avatar {width:64px;height:64px;display:grid;place-items:center;flex:none;border-radius:22px;background:var(--surface);color:var(--sage-strong);}
+.profile-identity h2 {margin:0 0 6px;font:650 18px var(--font-heading);color:var(--text);}
+.profile-identity p {display:flex;align-items:center;gap:6px;margin:0 0 8px;color:var(--muted);font-size:12px;overflow-wrap:anywhere;}
+.profile-status {display:inline-flex;align-items:center;gap:5px;color:var(--sage-strong);font-size:10px;}
+.profile-section-title {display:flex;align-items:center;gap:11px;margin-bottom:18px;}
+.profile-section-title h3,.profile-settings h3,.edit-card h3 {margin:0 0 4px;font:650 14px var(--font-heading);color:var(--text);}
+.section-icon {width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:var(--sage);color:var(--sage-strong);}
+.health-icon {background:var(--lavender);color:var(--text);}
+.profile-info-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 14px;}
+.profile-info-item {min-width:0;}
+.info-label {display:flex;align-items:center;gap:7px;margin-bottom:6px;color:var(--muted);font-size:11px;}
+.info-label svg {color:var(--sage-strong);}
+.profile-info-item strong {font-size:13px;color:var(--text);overflow-wrap:anywhere;}
+.medical-info {display:grid;gap:16px;}
+.profile-note {display:flex;gap:8px;align-items:flex-start;margin:18px 0 0;color:var(--muted);font-size:10px;line-height:1.5;}
+.profile-note svg {flex:none;color:var(--sage-strong);}
+.profile-form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:16px;}
+.profile-field {display:grid;gap:6px;color:var(--muted);font-size:11px;}
+.profile-field input {width:100%;box-sizing:border-box;padding:11px;border:1px solid var(--border);border-radius:10px;outline:none;background:var(--surface-2);color:var(--text);}
+.profile-field input:focus {border-color:var(--sage-strong);}
+.profile-setting-row {width:100%;display:flex;align-items:center;gap:12px;padding:14px 0;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--text);text-align:left;}
+.profile-setting-row span {flex:1;}
+.profile-setting-row svg:first-child {color:var(--sage-strong);}
+.logout-row {border:0;color:#bd7668;}
+.profile-footer {margin-top:22px;text-align:center;color:var(--muted);font-size:10px;}
+.theme-options {display:flex;gap:8px;}
+.theme-option {flex:1;padding:11px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);color:var(--muted);font-size:12px;}
+.theme-option.selected {border-color:var(--sage-strong);background:var(--sage);color:var(--sage-strong);font-weight:700;}
+@media(max-width:500px){.profile-heading h1{font-size:32px}.profile-form-grid{grid-template-columns:1fr}.profile-hero{padding:16px}}

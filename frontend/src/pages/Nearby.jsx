@@ -1,6 +1,5 @@
 
-import { useState, useEffect } from "react";
-
+import { useState } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -11,7 +10,6 @@ import {
 } from "react-leaflet";
 
 import L from "leaflet";
-
 import {
   MapPin,
   Navigation,
@@ -35,12 +33,6 @@ const CATEGORIES = [
 ];
 
 const DEFAULT_LOCATION = [20.5937, 78.9629];
-
-const OVERPASS_SERVERS = [
-  "https://overpass-api.de/api/interpreter",
-  "https://overpass.kumi.systems/api/interpreter",
-  "https://overpass.private.coffee/api/interpreter"
-];
 
 function distanceBetween(lat1, lon1, lat2, lon2) {
   const toRadians = (value) => value * Math.PI / 180;
@@ -92,9 +84,7 @@ function getFacilityIcon(type) {
 function RecenterMap({ location }) {
   const map = useMap();
 
-  useEffect(() => {
-    map.setView(location, 14);
-  }, [location, map]);
+  map.setView(location, 14);
 
   return null;
 }
@@ -106,12 +96,10 @@ function Nearby() {
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
   const [locationStatus, setLocationStatus] = useState(
     "Location permission is needed to find nearby facilities."
   );
 
-  // Get current location
   const findNearby = () => {
     if (!navigator.geolocation) {
       setError("Your browser does not support location services.");
@@ -134,14 +122,11 @@ function Nearby() {
 
         await searchFacilities(userLocation);
       },
-
       (locationError) => {
         setLoading(false);
 
         if (locationError.code === 1) {
-          setError(
-            "Location permission was denied. Please allow location access in Chrome."
-          );
+          setError("Location permission was denied. Please allow location access in Chrome.");
         } else if (locationError.code === 2) {
           setError("Your current location could not be determined.");
         } else {
@@ -150,7 +135,6 @@ function Nearby() {
 
         setLocationStatus("Location unavailable.");
       },
-
       {
         enableHighAccuracy: true,
         timeout: 15000,
@@ -159,7 +143,6 @@ function Nearby() {
     );
   };
 
-  // Search nearby facilities
   const searchFacilities = async (coordinates) => {
     setLoading(true);
     setError("");
@@ -176,101 +159,24 @@ function Nearby() {
       out center tags;
     `;
 
-    let data = null;
-    let lastError = null;
-
     try {
-      for (const server of OVERPASS_SERVERS) {
-        const controller = new AbortController();
-
-        const timeout = setTimeout(() => {
-          controller.abort();
-        }, 35000);
-
-        try {
-          console.log("Trying healthcare search server:", server);
-
-          const url =
-            `${server}?data=${encodeURIComponent(query)}`;
-
-          const response = await fetch(url, {
-            method: "GET",
-            signal: controller.signal
-          });
-
-          if (!response.ok) {
-            throw new Error(
-              `Server returned HTTP ${response.status}`
-            );
-          }
-
-          // Read response BEFORE using responseText
-          const responseText = await response.text();
-
-          const contentType =
-            response.headers.get("content-type") || "";
-
-          console.log(
-            "Overpass HTTP status:",
-            response.status
-          );
-
-          console.log(
-            "Overpass content type:",
-            contentType
-          );
-
-          console.log(
-            "FULL OVERPASS ERROR RESPONSE:",
-            responseText.slice(0, 5000)
-          );
-
-          let serverData;
-
-          try {
-            serverData = JSON.parse(responseText);
-          } catch {
-            throw new Error(
-              `Overpass returned non-JSON data: ${responseText.slice(0, 300)}`
-            );
-          }
-
-          if (!Array.isArray(serverData.elements)) {
-            throw new Error(
-              "Server response does not contain facility data."
-            );
-          }
-
-          data = serverData;
-
-          console.log(
-            "Healthcare search successful:",
-            server
-          );
-
-          break;
-
-        } catch (err) {
-          lastError = err;
-
-          console.warn(
-            `Overpass server failed: ${server}`,
-            err
-          );
-
-        } finally {
-          clearTimeout(timeout);
+      const response = await fetch(
+        "https://overpass-api.de/api/interpreter",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
+          body: `data=${encodeURIComponent(query)}`
         }
+      );
+
+      if (!response.ok) {
+        throw new Error("The healthcare facility service is temporarily unavailable.");
       }
 
-      // All servers failed
-      if (!data) {
-        throw new Error(
-          "All healthcare search servers are temporarily unavailable. Please try again later."
-        );
-      }
+      const data = await response.json();
 
-      // Process facilities
       const results = data.elements
         .map((item) => {
           const tags = item.tags || {};
@@ -292,83 +198,45 @@ function Nearby() {
             tags["addr:street"],
             tags["addr:suburb"],
             tags["addr:city"]
-          ]
-            .filter(Boolean)
-            .join(", ");
+          ].filter(Boolean).join(", ");
 
           return {
             id: `${item.type}-${item.id}`,
-
-            name:
-              tags.name ||
-              tags.brand ||
-              "Unnamed healthcare facility",
-
+            name: tags.name || tags.brand || "Unnamed healthcare facility",
             type,
             lat: itemLat,
             lon: itemLon,
-
             address: address || "Address not available",
-
-            phone:
-              tags.phone ||
-              tags["contact:phone"] ||
-              "",
-
-            distance: distanceBetween(
-              lat,
-              lon,
-              itemLat,
-              itemLon
-            ),
-
+            phone: tags.phone || tags["contact:phone"] || "",
+            distance: distanceBetween(lat, lon, itemLat, itemLon),
             openingHours: tags.opening_hours || ""
           };
         })
         .filter(Boolean);
 
       const uniqueResults = Array.from(
-        new Map(
-          results.map((item) => [item.id, item])
-        ).values()
+        new Map(results.map((item) => [item.id, item])).values()
       );
 
-      uniqueResults.sort(
-        (a, b) => a.distance - b.distance
-      );
+      uniqueResults.sort((a, b) => a.distance - b.distance);
 
       setFacilities(uniqueResults);
-
       setLocationStatus(
         `Found ${uniqueResults.length} facilities within approximately 5 km.`
       );
 
       if (uniqueResults.length === 0) {
-        setError(
-          "No mapped healthcare facilities were found nearby. Try another area."
-        );
+        setError("No mapped healthcare facilities were found nearby. Try another area.");
       }
 
     } catch (err) {
-      console.error(
-        "Healthcare facility search failed:",
-        lastError || err
-      );
-
-      setFacilities([]);
-
-      setError(
-        err.message || "Unable to load healthcare facilities."
-      );
-
+      setError(err.message || "Unable to load healthcare facilities.");
       setLocationStatus("Search unsuccessful.");
-
     } finally {
       setLoading(false);
     }
   };
 
-  // Filter facilities
   const filteredFacilities = facilities.filter((facility) => {
     const matchesCategory =
       category === "all" || facility.type === category;
@@ -406,14 +274,10 @@ function Nearby() {
           <Navigation size={19} />
         )}
 
-        {loading
-          ? "Finding facilities..."
-          : "Use My Current Location"}
+        {loading ? "Finding facilities..." : "Use My Current Location"}
       </button>
 
-      <p className="location-status">
-        {locationStatus}
-      </p>
+      <p className="location-status">{locationStatus}</p>
 
       {error && (
         <div className="nearby-error">
@@ -444,7 +308,6 @@ function Nearby() {
 
       <div className="nearby-search">
         <Search size={18} />
-
         <input
           type="text"
           placeholder="Search hospitals, clinics..."
@@ -514,28 +377,16 @@ function Nearby() {
           <div className="empty-facilities">
             <Hospital size={32} />
             <p>No facilities to display yet.</p>
-            <span>
-              Allow location access to search nearby.
-            </span>
+            <span>Allow location access to search nearby.</span>
           </div>
         ) : (
           filteredFacilities.map((facility) => (
-            <div
-              className="facility-card"
-              key={facility.id}
-            >
+            <div className="facility-card" key={facility.id}>
+
               <div className={`facility-icon ${facility.type}`}>
-                {facility.type === "hospital" && (
-                  <Hospital size={22} />
-                )}
-
-                {facility.type === "clinic" && (
-                  <Stethoscope size={22} />
-                )}
-
-                {facility.type === "pharmacy" && (
-                  <Pill size={22} />
-                )}
+                {facility.type === "hospital" && <Hospital size={22} />}
+                {facility.type === "clinic" && <Stethoscope size={22} />}
+                {facility.type === "pharmacy" && <Pill size={22} />}
               </div>
 
               <div className="facility-info">
@@ -551,12 +402,11 @@ function Nearby() {
                 <span>{facility.address}</span>
 
                 {facility.openingHours && (
-                  <span>
-                    Hours: {facility.openingHours}
-                  </span>
+                  <span>Hours: {facility.openingHours}</span>
                 )}
 
                 <div className="facility-actions">
+
                   {facility.phone && (
                     <a href={`tel:${facility.phone}`}>
                       <Phone size={14} />
@@ -572,8 +422,10 @@ function Nearby() {
                     Directions
                     <ExternalLink size={14} />
                   </a>
+
                 </div>
               </div>
+
             </div>
           ))
         )}
